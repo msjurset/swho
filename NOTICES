@@ -1,0 +1,14 @@
+Third-Party Notices
+===================
+
+swho is built exclusively using the Go standard library and has zero external
+third-party Go module dependencies.
+
+Runtime integrations (optional, invoked as standard system utilities if present):
+- `who` for active TTY session summary
+- `git` for repository identity and contributor attribution
+- `gh` for active GitHub CLI account status
+- `op` for non-interactive 1Password account listing
+- `ssh-add` for loaded SSH agent key types and comments
+- `lsof`, `pgrep`, and `ps` for port/process resolution and parent ancestry chains
+- `codesign` and `spctl` for macOS binary and app bundle signing and notarization inspection

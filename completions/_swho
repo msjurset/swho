@@ -1,0 +1,24 @@
+#compdef swho
+
+_swho() {
+  local context state state_descr line
+  typeset -A opt_args
+
+  _arguments -C \
+    '(- *)-version[Print version and exit]' \
+    '(- *)-h[Show help]' \
+    '(- *)-help[Show help]' \
+    '(- *)-completion[Print shell completion script]:shell:(zsh bash)' \
+    '-json[Output structured JSON]' \
+    '-v[Show elapsed probe timing]' \
+    '*: :->args'
+
+  case "$state" in
+    args)
+      [[ "$PREFIX" == -* ]] && return 0
+      _files
+      ;;
+  esac
+}
+
+_swho "$@"

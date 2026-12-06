@@ -1,0 +1,57 @@
+.TH SWHO 1 "December 2026" "swho 0.1.0" "User Commands"
+.SH NAME
+swho \- fast local identity, ownership, and process-tree attribution tool
+.SH SYNOPSIS
+.B swho
+[\fB\-json\fR]
+[\fB\-v\fR]
+[\fB\-completion\fR \fISHELL\fR]
+[\fB\-version\fR]
+[\fItarget...\fR]
+.SH DESCRIPTION
+.B swho
+is a zero-dependency Go CLI for fast, local identity, ownership, and process-tree attribution.
+.PP
+When invoked with no arguments,
+.B swho
+runs a concurrent developer identity dashboard checking the current Unix user and active TTY sessions, Git identity (repo vs. global), active GitHub CLI account, non-interactive 1Password CLI accounts, active Google Cloud configuration, AWS environment variables, and loaded SSH agent keys.
+.PP
+When given one or more targets (as arguments or via piped stdin),
+.B swho
+automatically dispatches the matching probes:
+.IP \[bu] 2
+Port or process targets (\fB:5432\fR, \fBtcp:8080\fR, \fBpid:2651\fR, \fBuv\fR): resolves PIDs via \fBlsof\fR or \fBpgrep\fR, builds the full parent process ancestry chain via \fBps\fR, and reports owning user, executable path, and macOS \fBcodesign\fR authority.
+.IP \[bu] 2
+File or directory targets (\fBREADME.md\fR, \fB.\fR): reports filesystem \fBowner:group\fR, mode, top 3 git contributors, and last committer.
+.IP \[bu] 2
+macOS application targets (\fBSpotless\fR, \fBGhostty\fR): locates the \fB.app\fR bundle and reports Developer/Organization (\fBAuthority\fR), \fBTeamIdentifier\fR, bundle \fBIdentifier\fR, and notarization status.
+.IP \[bu] 2
+Domain or URL targets (\fBgithub.com\fR, \fBhttps://apple.com\fR): queries RDAP for registrar/registrant organization and inspects the leaf TLS certificate subject and issuer.
+.SH OPTIONS
+.TP
+.B \-json
+Output structured JSON including timing and all probe fields.
+.TP
+.B \-v
+Show elapsed probe timing in milliseconds.
+.TP
+.BI \-completion " SHELL"
+Print shell completion script for \fBzsh\fR or \fBbash\fR.
+.TP
+.B \-version
+Print version and exit.
+.SH ENVIRONMENT
+.TP
+.B NO_COLOR
+When set to any non-empty value, disables ANSI color output.
+.TP
+.B CLOUDSDK_CONFIG
+Overrides the default Google Cloud configuration directory (\fB~/.config/gcloud\fR).
+.SH SEE ALSO
+.BR who (1),
+.BR swhere (1),
+.BR when (1),
+.BR lsof (8),
+.BR codesign (1)
+.SH AUTHOR
+Mark Sjurseth
